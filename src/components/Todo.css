@@ -1,0 +1,211 @@
+/* CSS Custom Properties (CSS Variables) - Global design system */
+:root {
+  --primary: #6c5ce7;      /* Primary brand color - purple */
+  --secondary: #a29bfe;    /* Secondary color - lighter purple */
+  --danger: #ff7675;       /* Danger/ delete color - red */
+  --success: #00b894;      /* Success color - green */
+  --light: #f8f9fa;        /* Light background color */
+  --dark: #2d3436;         /* Dark text color */
+  --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);  /* Subtle shadow effect */
+  --radius: 8px;           /* Standard border radius */
+}
+
+/* CSS Reset - Normalize default browser styles */
+* {
+  margin: 0;             
+  padding: 0;             
+  box-sizing: border-box; 
+}
+
+/* Body styling - Global page layout and typography */
+body {
+  font-family: 'Segoe UI', sans-serif;  
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);  
+  min-height: 100vh;                 
+  padding: 20px;                       
+  color: var(--dark);                  
+}
+
+/* Main container - Todo app wrapper */
+.todo-container {
+  max-width: 500px;       
+  margin: 2rem auto;      
+  background: white;       /* White background for content */
+  border-radius: 12px;    /* Rounded corners */
+  padding: 2rem;          
+  box-shadow: var(--shadow);  
+}
+
+/* Main heading styling */
+.todo-container h1 {
+  color: var(--primary);  
+  text-align: center;     
+  margin-bottom: 1.5rem;  
+  font-size: 2rem;        
+}
+
+/* Error message styling - Alert design */
+.error {
+  background: #ffebee;                    
+  color: #c62828;                        
+  padding: 0.75rem;                      
+  border-radius: var(--radius);           
+  margin-bottom: 1rem;                   
+  border-left: 4px solid #c62828;         
+}
+
+/* Todo input form - Flexbox layout */
+.todo-form {
+  display: flex;           
+  gap: 10px;              
+  margin-bottom: 1.5rem;  
+}
+
+/* Form input field styling */
+.todo-form input {
+  flex: 1;               
+  padding: 0.8rem;        
+  border: 2px solid #e0e0e0;  
+  border-radius: var(--radius);  
+  font-size: 1rem;       
+}
+
+/* Input focus state - Interactive feedback */
+.todo-form input:focus {
+  outline: none;                    
+  border-color: var(--primary);     
+}
+
+/* Submit button styling */
+.todo-form button {
+  background: var(--primary);  
+  color: white;                 
+  border: none;                 
+  border-radius: var(--radius); 
+  padding: 0 1.5rem;           
+  font-size: 1rem;             
+  cursor: pointer;             
+  transition: background 0.3s; 
+}
+
+/* Button hover state - Interactive feedback */
+.todo-form button:hover:not(:disabled) {
+  background: var(--secondary);  /* Lighter color on hover */
+}
+
+/* Todo list container */
+.todo-list {
+  list-style: none;  
+}
+
+/* Individual todo item styling */
+.todo-item {
+  display: flex;           
+  align-items: center;   
+  padding: 1rem;          
+  background: white;      
+  border-radius: var(--radius);  
+  margin-bottom: 0.75rem;  
+  box-shadow: var(--shadow);    
+  transition: transform 0.2s;    
+}
+
+/* Todo item hover effect  */
+.todo-item:hover {
+  transform: translateY(-2px);  
+}
+
+/* Completed todo item styling */
+.todo-item.completed {
+  background: var(--light);  
+}
+
+/* Checkbox styling within todo items */
+.todo-item input[type="checkbox"] {
+  width: 20px;          
+  height: 20px;         
+  margin-right: 1rem;   
+  cursor: pointer;      
+}
+
+/* Todo text styling */
+.todo-item span {
+  flex: 1;              
+  font-size: 1rem;      
+  cursor: pointer;      
+}
+
+/* Completed todo text styling */
+.todo-item.completed span {
+  text-decoration: line-through; 
+  color: #95a5a6;                 
+}
+
+/* Edit input field styling */
+.todo-item input[type="text"] {
+  flex: 1;                    
+  padding: 0.5rem;          
+  border: 2px solid var(--primary);  
+  border-radius: 4px;        
+  font-size: 1rem;          
+}
+
+/* Action buttons container */
+.actions {
+  display: flex;           
+  gap: 0.5rem;           
+  margin-left: auto;    
+}
+
+/* Individual action button styling */
+.actions button {
+  background: none;      
+  border: none;           
+  font-size: 1.2rem;      
+  cursor: pointer;        
+  padding: 0.3rem;        
+  border-radius: 50%;     /* Circular buttons */
+  width: 32px;            /* Fixed width */
+  height: 32px;           /* Fixed height */
+  transition: transform 0.2s;  /* Smooth hover animation */
+}
+
+/* Action button hover effect */
+.actions button:hover:not(:disabled) {
+  transform: scale(1.1);  /* Slightly enlarge on hover */
+}
+
+/* Edit button color */
+.actions button:first-child {
+  color: var(--primary);  
+}
+
+/* Delete button color */
+.actions button:last-child {
+  color: var(--danger);   
+
+/* Empty state message styling */
+.no-todos {
+  text-align: center;     
+  color: #95a5a6;        
+  padding: 1.5rem;      
+  font-style: italic;    
+}
+
+/* Responsive design - Mobile devices */
+@media (max-width: 600px) {
+  .todo-container {
+    padding: 1.5rem;      /* Reduce padding on mobile */
+    margin: 1rem;         /* Reduce margins */
+  }
+  
+  .todo-form {
+    flex-direction: column;  
+  }
+  
+  .todo-form button {
+    padding: 0.8rem;       
+    width: 100%;          
+  }
+}
+}
