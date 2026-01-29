@@ -12,10 +12,27 @@ const Todo = require('./models/Todo');         // Import Todo model for database
 app.use(cors());                              // Enable CORS for all routes (allows frontend to communicate)
 app.use(express.json());                      // Parse incoming JSON request bodies
 
+// Root route for health checks and deployment platforms
+app.get('/', (req, res) => {
+  res.json({ 
+    message: 'Todo API Server is running!',
+    version: '1.0.0',
+    endpoints: {
+      todos: '/api/todos',
+      addTodo: 'POST /api/todos',
+      updateTodo: 'PUT /api/todos/:id',
+      deleteTodo: 'DELETE /api/todos/:id'
+    }
+  });
+});
+
 // Database connection setup
 mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/todoapp')
   .then(() => console.log('MongoDB Connected'))    // Success callback
-  .catch(err => console.error('MongoDB error:', err)); // Error callback
+  .catch(err => {
+    console.error('MongoDB error:', err);
+    console.log('Continuing without database...');
+  });
 
 // GET endpoint: Retrieve all todos
 // Route: GET /api/todos
@@ -77,6 +94,20 @@ app.delete('/api/todos/:id', async (req, res) => {
     // Handle deletion errors
     res.status(500).json({ message: err.message });
   }
+});
+
+// Handle 404 errors for undefined routes
+app.use('*', (req, res) => {
+  res.status(404).json({ 
+    message: 'Route not found',
+    availableRoutes: {
+      root: '/',
+      todos: '/api/todos',
+      addTodo: 'POST /api/todos',
+      updateTodo: 'PUT /api/todos/:id',
+      deleteTodo: 'DELETE /api/todos/:id'
+    }
+  });
 });
 
 // Server configuration and startup
